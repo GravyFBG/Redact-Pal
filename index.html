@@ -9,7 +9,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<script src="config.js?v=1.0"></script>
+<script src="config.js?v=1.1"></script>
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;document.dispatchEvent(new Event("bipready"))});</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
 <style>
@@ -1279,6 +1280,17 @@ html.bgpause body::before,html.bgpause body::after,html.bgpause #wx,html.bgpause
 #ulsheet ul{margin:4px 0 10px;padding-left:20px}#ulsheet li{margin:4px 0}
 #setpop .ulbtn{min-height:38px!important;padding:4px 14px!important;border:1.5px solid var(--line)!important;border-radius:999px!important;background:transparent!important;color:var(--ink)!important;font-size:13px!important;font-weight:700}
 #gdbtn{flex:none;white-space:nowrap}
+
+#instsheet{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5);padding:10px 10px calc(14px + env(safe-area-inset-bottom,0px))}
+#instsheet.on{display:flex}
+#instsheet .ibox{width:100%;max-width:480px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:20px 20px 18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+#instsheet .ihead{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+#instsheet .ihead img{width:56px;height:56px;border-radius:14px;flex:none}
+#instsheet h2{margin:0;font-size:22px;font-family:var(--hf),"Schibsted Grotesk",system-ui,sans-serif}
+#instsheet p{margin:6px 0;color:var(--ink)}#instsheet ol{margin:8px 0 4px;padding-left:22px}#instsheet li{margin:4px 0}
+#instsheet .iacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#instsheet .iacts button{min-height:48px;border-radius:999px;font-weight:700}
+#instsheet .iacts:has(#igo[hidden]){grid-template-columns:1fr}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IM+Fell+English&family=IM+Fell+English+SC&family=Fredoka:wght@600;700&family=Roboto+Slab:wght@600;800&display=swap" rel="stylesheet">
@@ -1649,8 +1661,9 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sh.classLis
 </script>
 <script>
 /* ---------- version and update log ---------- */
-var APP_VERSION="1.0";
+var APP_VERSION="1.1";
 var CHANGELOG=[
+ ["12/21/26",["Removed the full screen button and the Always full screen setting. Installed, the app is already full screen.","All 73 data brokers are on your list from the start, so there\u2019s no need to go looking for more. Brokers you added yourself are merged in, with their progress kept.","Removed the Install This App section. The first time you open Redact Pal in a browser, it offers to install."]],
  ["12/21/26",["Redact Pal now lives at gravyfbg.github.io/Redact-Pal and works without Claude.","Sign in with Google to keep a copy in your own Google Drive and use the app on more than one device.","Installable as an app, and works with no signal.","Backup files now save straight to your phone.","Claude sync and \u201cAsk Claude for more brokers\u201d were removed, since they only worked inside Claude."]]
 ];
 (function(){
@@ -1798,15 +1811,6 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 function ap(){var off=!!COL[k];c.classList.toggle("shut",off);h.setAttribute("aria-expanded",String(!off))}
 function fl(){COL[k]=!COL[k];saveCol();ap()}
 h.className="tog";h.setAttribute("role","button");h.tabIndex=0;AP[k]=ap;h.onclick=fl;h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fl()}};ap()})();
-</script>
-<script>
-(function(){var hero=document.querySelector(".hero"),b=document.createElement("button");b.id="fsbtn";
-var on='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',
-off='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>';
-var d=document,de=d.documentElement;function isFs(){return !!(d.fullscreenElement||d.webkitFullscreenElement)}
-function paint(){var f=isFs();b.innerHTML=f?off:on;b.setAttribute("aria-label",f?"Exit full screen":"Full screen");b.setAttribute("aria-pressed",String(f))}
-b.onclick=function(){try{var p;if(isFs())p=(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{var r=de.requestFullscreen||de.webkitRequestFullscreen;if(!r)throw 0;p=r.call(de,{navigationUI:"hide"})}if(p&&p.catch)p.catch(function(){toast("Full screen isn’t available here. It will work once the app is installed.")})}catch(e){toast("Full screen isn’t available here. It will work once the app is installed.")}};
-d.addEventListener("fullscreenchange",paint);d.addEventListener("webkitfullscreenchange",paint);paint();hero.insertBefore(b,hero.firstChild)})();
 </script>
 <script>
 (function(){var a=document.getElementById("advcard");if(!a||!a.nextElementSibling)return;var d=document.createElement("div");d.className="secdiv";d.setAttribute("role","separator");d.innerHTML="<span>Settings</span>";a.parentNode.insertBefore(d,a.nextElementSibling)})();
@@ -2044,11 +2048,6 @@ renderList();
 })();
 </script>
 <script>
-(function(){var rgF=renderGuide;renderGuide=function(){var r=rgF.apply(this,arguments);var top=document.querySelector("#guide .gtop"),src=$("fsbtn");if(top&&src&&!top.querySelector(".gfs")){var b=document.createElement("button");b.className="gx gfs";b.setAttribute("aria-label",src.getAttribute("aria-label"));b.innerHTML=src.innerHTML;
-  b.onclick=function(){src.click();setTimeout(function(){b.innerHTML=src.innerHTML;b.setAttribute("aria-label",src.getAttribute("aria-label"))},250)};var x=top.querySelector(".gx");var wr=el("span","gtopb");top.insertBefore(wr,x);wr.appendChild(b);wr.appendChild(x)}return r};
-document.addEventListener("fullscreenchange",function(){var b=document.querySelector("#guide .gfs"),src=$("fsbtn");if(b&&src)setTimeout(function(){b.innerHTML=src.innerHTML},60)})})();
-</script>
-<script>
 (function(){var rgB=renderGuide;renderGuide=function(){var r=rgB.apply(this,arguments);var f=document.querySelector("#guide .gfoot");if(!f||f.querySelector(".gbackb"))return r;
   var nx=f.querySelector(".gskip"),gm=f.querySelector(".gmail");
   var bk=el("button","gbackb","\u2190 Back");bk.disabled=G.i<=0;bk.onclick=function(){if(G.i>0){G.i--;renderGuide()}};
@@ -2058,7 +2057,7 @@ document.addEventListener("fullscreenchange",function(){var b=document.querySele
 </script>
 <script>
 /* iPhone has no full-screen support for pages: hide those buttons where it can't work */
-(function(){var de=document.documentElement;if(de.requestFullscreen||de.webkitRequestFullscreen)return;de.classList.add("nofs")})();
+document.documentElement.classList.add("nofs");
 </script>
 <script>
 /* Guided mode: make moving on to the next broker obvious */
@@ -2350,7 +2349,7 @@ var pop=document.createElement("div");pop.id="setpop";pop.setAttribute("role","d
 pop.innerHTML='<div class="prow pacts"><button type="button" class="pact" id="pthemes">'+PAL+'<span>Themes</span></button><button type="button" class="pact" id="pbackup">'+CLOUD+'<span>Backup</span></button></div>'+
  '<div class="prow"><span>Page size</span><div class="fsz" role="group" aria-label="Page size" id="zrow"><span id="zval">100%</span></div></div>'+
  '<div class="prow"><span>Animations (battery)</span><button class="sw" id="animsw" role="switch" aria-checked="false" aria-label="Background animations"></button></div>'+
- '<div class="prow"><span>Update log</span><button type="button" class="ulbtn" id="ulbtn">Version '+APP_VERSION+'</button></div>'+'<div class="prow" id="afsrow"><span>Always open full screen</span><button class="sw" id="afssw" role="switch" aria-checked="false" aria-label="Always open full screen"></button></div>';
+ '<div class="prow"><span>Update log</span><button type="button" class="ulbtn" id="ulbtn">Version '+APP_VERSION+'</button></div>';
 document.body.appendChild(pop);sw=pop.querySelector("#animsw");sw.onclick=function(){setAnim(!on);toast(on?"Animations on":"Animations off to save battery")};setAnim(on);
 var zr=pop.querySelector("#zrow"),zo=$("zout"),zi=$("zin"),zv=pop.querySelector("#zval");
 function zshow(){zv.textContent=Math.round((parseFloat(document.body.style.zoom)||1)*100)+"%"}
@@ -2382,24 +2381,6 @@ var tg=document.getElementById("thbtn");if(tg)tg.addEventListener("click",functi
 })();
 </script>
 <script>
-/* Always full screen */
-(function(){var de=document.documentElement,K="redactme.afs",on=true;try{on=localStorage.getItem(K)!=="0"}catch(e){}
-var sw=document.getElementById("afssw"),row=document.getElementById("afsrow");
-var can=!!(de.requestFullscreen||de.webkitRequestFullscreen)&&!de.classList.contains("nofs");
-if(!can&&row)row.hidden=true;
-function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
-function go(){if(isFs())return Promise.resolve();try{var p=(de.requestFullscreen||de.webkitRequestFullscreen).call(de,{navigationUI:"hide"});return p&&p.then?p:Promise.resolve()}catch(e){return Promise.reject(e)}}
-var armed=false;
-function onTouch(e){if(!armed||!on)return;var t=e.target;if(t&&t.closest&&t.closest('#fsbtn,.mbb[data-src="fsbtn"],#afssw'))return;armed=false;go().catch(function(){armed=true})}
-function arm(){if(!on||isFs())return;go().catch(function(){armed=true})}
-["pointerdown","touchend","keydown"].forEach(function(ev){document.addEventListener(ev,onTouch,true)});
-document.addEventListener("visibilitychange",function(){if(!document.hidden)arm()});
-function show(){if(sw)sw.setAttribute("aria-checked",String(on))}
-if(sw)sw.onclick=function(){on=!on;try{localStorage.setItem(K,on?"1":"0")}catch(e){}show();if(on){go().catch(function(){armed=true});toast("The app will open full screen")}else{armed=false;toast("Always full screen is off")}};
-show();if(can)arm();
-})();
-</script>
-<script>
 /* power saving: pause background motion when nobody is using the app, and on low battery */
 (function(){var de=document.documentElement,why={},IDLE=40000,t=0;
 function apply(){var p=Object.keys(why).some(function(k){return why[k]});if(p===de.classList.contains("bgpause"))return;de.classList.toggle("bgpause",p);if(window.bgCheck)try{bgCheck()}catch(e){}}
@@ -2414,5 +2395,37 @@ if(navigator.getBattery)navigator.getBattery().then(function(b){var told=false;
 </body>
 </html>
 
+<script>
+/* every broker in the directory is on the list from the start (73 in all) */
+(function(){var have={};BROKERS.forEach(function(b){have[b[0]]=1;have[String(b[1]).toLowerCase()]=1});var n=0;
+  DIR.forEach(function(d){if(have[d[0]]||have[String(d[1]).toLowerCase()])return;BROKERS.push([d[0],d[1],d[2],d[4]||"Look for a privacy or opt-out link at the bottom of the site.",0,d[5]||"",d[3]||""]);n++});
+  try{if(typeof dedupeCustom==="function")dedupeCustom()}catch(e){}
+  try{renderList();renderName();tally();gcount()}catch(e){}
+  var db=$("discBtn");if(db&&db.querySelector(".dct"))db.innerHTML="Find new brokers";})();
+</script>
+<script>
+/* no Install section on the page; a one-time prompt to install instead */
+(function(){[].forEach.call(document.querySelectorAll("main section strong"),function(s){if(/Install This App/i.test(s.textContent)){var c=s.closest("section");if(c)c.remove()}});
+var de=document.documentElement,KEY="rp_install_asked";
+function installed(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
+function asked(){try{return localStorage.getItem(KEY)==="1"}catch(e){return false}}
+function done(){try{localStorage.setItem(KEY,"1")}catch(e){}sh.classList.remove("on")}
+if(installed()){done.call&&0}
+var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var sh=document.createElement("div");sh.id="instsheet";sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");sh.setAttribute("aria-label","Install Redact Pal");
+sh.innerHTML='<div class="ibox"><div class="ihead"><img src="icon-192.png" alt=""><div><h2>Install Redact Pal</h2><p class="hint" style="margin:2px 0 0">Recommended</p></div></div>'+
+ '<p>Redact Pal works best installed: it opens from your home screen like a regular app, full screen, and works with no signal.</p><div id="isteps"></div>'+
+ '<div class="iacts"><button id="inot">Not now</button><button class="primary" id="igo">Install</button></div></div>';
+document.body.appendChild(sh);
+function steps(){var s=$("isteps"),go=$("igo");if(window.__bip){s.innerHTML="";go.hidden=false;go.textContent="Install";return}
+  go.hidden=true;s.innerHTML=ios?'<ol><li>Tap the Share button in Safari.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>':'<ol><li>Open your browser\u2019s menu (\u22EE).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>';
+  $("inot").textContent="Got it"}
+$("inot").onclick=done;sh.onclick=function(e){if(e.target===sh)done()};
+$("igo").onclick=function(){var p=window.__bip;if(!p){done();return}p.prompt();(p.userChoice||Promise.resolve()).then(function(){window.__bip=null;done()})};
+addEventListener("appinstalled",function(){done();try{toast("Redact Pal is installed")}catch(e){}});
+document.addEventListener("bipready",steps);
+if(!installed()&&!asked())setTimeout(function(){if(installed()||asked())return;steps();sh.classList.add("on")},1200);
+})();
+</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body></html>

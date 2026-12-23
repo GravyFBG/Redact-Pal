@@ -1,7 +1,7 @@
 // Makes Redact Pal installable and lets it open with no signal.
 // The app itself: network first (so updates show up right away), saved copy when offline.
 // Fonts (Google Fonts) and the QR code maker (cdnjs): saved the first time they load, then used from the saved copy.
-const CACHE = 'redact-pal-v1.0';
+const CACHE = 'redact-pal-v1.1';
 const FONTS = 'redact-pal-fonts';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
