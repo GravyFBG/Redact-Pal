@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<script src="config.js?v=1.1"></script>
+<script src="config.js?v=1.2"></script>
 <script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;document.dispatchEvent(new Event("bipready"))});</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
@@ -1291,6 +1291,16 @@ html.bgpause body::before,html.bgpause body::after,html.bgpause #wx,html.bgpause
 #instsheet .iacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 #instsheet .iacts button{min-height:48px;border-radius:999px;font-weight:700}
 #instsheet .iacts:has(#igo[hidden]){grid-template-columns:1fr}
+
+/* guided mode in its own card under the top card; names at the top of the top card */
+main>section.card.gcard{padding:14px 16px 16px}
+.gcard .hguide{margin:0!important}
+.gcard .tchips.gt{margin:0 0 10px}
+.hero .profiles{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;align-items:center;min-height:46px;margin:0 0 14px!important;padding:0 120px 0 0!important;scrollbar-width:none}
+.hero .profiles::-webkit-scrollbar{display:none}
+.hero .profiles button{flex:none}
+.hero small,.hero .name{padding-right:0!important}
+.hero small{margin-top:0!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IM+Fell+English&family=IM+Fell+English+SC&family=Fredoka:wght@600;700&family=Roboto+Slab:wght@600;800&display=swap" rel="stylesheet">
@@ -1661,8 +1671,9 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sh.classLis
 </script>
 <script>
 /* ---------- version and update log ---------- */
-var APP_VERSION="1.1";
+var APP_VERSION="1.2";
 var CHANGELOG=[
+ ["12/23/26",["Guided mode now has its own card, right under the top card, with the Unsafe, Fairly safe and Business filters.","Your names (Me, + Add name) moved to the top of the top card, next to the refresh and settings buttons."]],
  ["12/21/26",["Removed the full screen button and the Always full screen setting. Installed, the app is already full screen.","All 73 data brokers are on your list from the start, so there\u2019s no need to go looking for more. Brokers you added yourself are merged in, with their progress kept.","Removed the Install This App section. The first time you open Redact Pal in a browser, it offers to install."]],
  ["12/21/26",["Redact Pal now lives at gravyfbg.github.io/Redact-Pal and works without Claude.","Sign in with Google to keep a copy in your own Google Drive and use the app on more than one device.","Installable as an app, and works with no signal.","Backup files now save straight to your phone.","Claude sync and \u201cAsk Claude for more brokers\u201d were removed, since they only worked inside Claude."]]
 ];
@@ -2426,6 +2437,14 @@ addEventListener("appinstalled",function(){done();try{toast("Redact Pal is insta
 document.addEventListener("bipready",steps);
 if(!installed()&&!asked())setTimeout(function(){if(installed()||asked())return;steps();sh.classList.add("on")},1200);
 })();
+</script>
+<script>
+/* layout: names first in the top card, guided mode in its own card below it */
+(function(){var hero=document.querySelector(".hero");if(!hero)return;
+  var pr=$("profiles");if(pr){var first=hero.querySelector("small");hero.insertBefore(pr,first||hero.firstChild)}
+  var hg=hero.querySelector(".hguide"),tc=hero.querySelector(".tchips.gt");if(!hg)return;
+  var c=document.createElement("section");c.className="card gcard";c.id="gcard";
+  if(tc)c.appendChild(tc);c.appendChild(hg);hero.parentNode.insertBefore(c,hero.nextSibling)})();
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body></html>
