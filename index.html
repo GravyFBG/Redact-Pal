@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<script src="config.js?v=1.5"></script>
+<script src="config.js?v=1.6"></script>
 <script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;document.dispatchEvent(new Event("bipready"))});</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
@@ -321,14 +321,12 @@ button:active,.btn:active{transform:scale(.96)}
 .swrap.live::after{color:var(--ink)}
 .swl:focus-visible{outline:none}
 .swrap:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
-#fsbtn{position:absolute;top:8px;right:54px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important;z-index:2}
 .hero small,.hero .name{padding-right:110px!important}
 .secdiv{display:flex;align-items:center;gap:12px;margin:26px 4px 18px;color:var(--mute);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .secdiv::before,.secdiv::after{content:"";flex:1;height:2px;border-radius:1px;background:color-mix(in srgb,var(--accent) 45%,var(--line))}
 .hero{background:linear-gradient(135deg,color-mix(in srgb,var(--k1) 16%,var(--surface)),color-mix(in srgb,var(--k2) 10%,var(--surface)));border:1px solid var(--line);border-radius:20px;padding:18px 18px 22px!important;margin:4px 0 20px;overflow:hidden}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--k1) 0 25%,var(--k2) 25% 50%,var(--k3) 50% 75%,var(--k4) 75%)}
 .hero #thbtn{top:14px;right:14px}
-.hero #fsbtn{top:14px;right:68px}
 .hero small{color:color-mix(in srgb,var(--k1) 55%,var(--ink))!important;font-weight:600}
 .card:not(.guide-card):not(.danger){border-top:4px solid var(--cc,var(--accent))!important}
 .card:not(.guide-card):not(.danger)>.tog::before{content:"";flex:none;width:10px;height:22px;border-radius:4px;background:var(--cc,var(--accent));margin-right:12px}
@@ -358,7 +356,6 @@ button:active,.btn:active{transform:scale(.96)}
 .gredo button{min-height:46px;border-radius:999px;font-size:14px}
 .guide-card .gcta .hint[hidden]{display:none}
 .hsub{font-size:15px;font-weight:600;color:var(--mute);margin-left:8px;letter-spacing:0}
-#rfbtn{position:absolute;top:14px;right:122px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important;z-index:2}
 .hero small,.hero .name{padding-right:170px!important}
 #disc{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:22}
 #disc.on{display:flex}
@@ -599,8 +596,7 @@ main>section.card:not(.guide-card):not(.danger)>.tog[data-ico]::before{content:'
 .gmid .gmail{font-size:13px}
 @media (max-width:460px){.gfoot{grid-template-columns:1fr 1fr}
 .gmid{grid-column:1/-1;grid-row:1}}
-html.nofs #fsbtn,html.nofs .mbb[aria-label*="ull screen"]{display:none!important}
-html.nofs #rfbtn{right:68px!important}
+html.nofs .mbb[aria-label*="ull screen"]{display:none!important}
 @keyframes floatDrift{0%{transform:translate(0,0) rotate(0deg) scale(1)}50%{transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.6)) rotate(calc(var(--r)*.4)) scale(1.12)}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.95)}}
 @keyframes floatBob{from{scale:1}to{scale:1.15}}
 #guide .gbox{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))!important;max-height:96%!important}
@@ -1129,9 +1125,6 @@ html[data-scheme="synthwave"] body::after,html[data-scheme="nord"] body::after,h
 .secdiv span{background:var(--surface);padding:2px 10px;border-radius:999px}
 .hero #setbtn{position:absolute;top:14px;right:14px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important;z-index:2}
 .hero #thbtn{right:68px!important}
-.hero #fsbtn{right:122px!important}
-.hero #rfbtn{right:176px!important}
-html.nofs .hero #rfbtn{right:122px!important}
 .hero small,.hero .name{padding-right:236px!important}
 @media (max-width:520px){.hero small,.hero .name{padding-right:0!important}}
 #setpop{position:fixed;z-index:70;width:300px;max-width:calc(100vw - 16px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:6px 14px;box-shadow:0 14px 34px -10px rgba(0,0,0,.45)}
@@ -1165,9 +1158,6 @@ html.nofs .hero #rfbtn{right:122px!important}
 .thn .thnm{min-width:0}
 .thn .thbat{margin-left:auto}
 .hero #thbtn,#minibar .mbb[data-src="thbtn"]{display:none!important}
-.hero #fsbtn{right:68px!important}
-.hero #rfbtn{right:122px!important}
-html.nofs .hero #rfbtn{right:68px!important}
 .hero small,.hero .name{padding-right:182px!important}
 @media (max-width:520px){.hero small,.hero .name{padding-right:0!important}}
 html:is([data-scheme="dreamcast"],[data-scheme="xbox"],[data-scheme="gravy"],[data-scheme="startrek"],[data-scheme="synthwave"],[data-scheme="nord"],[data-scheme="ocean"],[data-scheme="sakura"],[data-scheme="winter"],[data-scheme="spring"],[data-scheme="fall"],[data-scheme="matrix"]) :is(main>section.card,.hero,#minibar,#list .broker,.hguide,#setpop){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -1228,18 +1218,19 @@ body:has(#guide.on) #minibar{display:none!important}
 .broker{grid-template-columns:minmax(0,1fr) auto!important}
 .broker>*{min-width:0}
 .broker h3{overflow-wrap:anywhere}
-
-/* guided card: let long broker names wrap and keep the button on screen */
 .hguide .gcta .hint{min-width:0;flex:1 1 auto}
 .hguide .gnext{overflow-wrap:anywhere}
-@media (max-width:480px){
-.hguide .gcta{flex-direction:column;align-items:stretch}
-.hguide .gcta button.big{width:100%!important}
-}
-
-/* guided mode: use the whole screen height */
+@media (max-width:480px){.hguide .gcta{flex-direction:column;align-items:stretch}
+.hguide .gcta button.big{width:100%!important}}
 #guide{padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px))!important}
 #guide .gbox{max-height:100%!important}
+#warnbar{position:fixed!important;z-index:24;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 20px));margin:0!important;box-sizing:border-box;padding:8px 8px 8px 14px!important;border-radius:16px!important;font-size:14px!important;background:color-mix(in srgb,var(--danger) 12%,var(--surface))!important;box-shadow:0 8px 24px rgba(0,0,0,.22);-webkit-backdrop-filter:none;backdrop-filter:none}
+#warnbar button{min-height:36px!important;padding:4px 14px!important;font-size:13px!important;font-weight:700;border-radius:999px!important;background:var(--danger)!important;color:#fff!important;border-color:var(--danger)!important}
+#warnbar.pop{animation:wbdrop .35s cubic-bezier(.2,1.2,.4,1)}
+@keyframes wbdrop{from{transform:translate(-50%,-140%)}to{transform:translate(-50%,0)}}
+body{padding-top:var(--wbh,0px)}
+#minibar{top:var(--wbh,0px)!important}
+#minibar:not(.on){transform:translateY(calc(-110% - var(--wbh,0px)))!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IM+Fell+English&family=IM+Fell+English+SC&family=Fredoka:wght@600;700&family=Roboto+Slab:wght@600;800&display=swap" rel="stylesheet">
@@ -1609,8 +1600,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sh.classLis
 </script>
 <script>
 /* ---------- version and update log ---------- */
-var APP_VERSION="1.5";
-var CHANGELOG=[["12/23/26",["Guided mode now uses the whole screen height, with no gap at the bottom"]],["12/23/26",["Removed the refresh button","Smaller name at the top","Everything fits on regular (non-folding) phones: guided mode, broker cards and long broker names"]],
+var APP_VERSION="1.6";
+var CHANGELOG=[["12/23/26",["When your Google sign-in runs out, a banner drops down at the top of the screen with a Continue with Google button","The app notices the sign-in running out while it\u2019s open, not just when you reopen it"]],["12/23/26",["Guided mode now uses the whole screen height, with no gap at the bottom"]],["12/23/26",["Removed the refresh button","Smaller name at the top","Everything fits on regular (non-folding) phones: guided mode, broker cards and long broker names"]],
  ["12/23/26",["Guided mode now has its own card, right under the top card, with the Unsafe, Fairly safe and Business filters.","The row of names is gone. Tap your name in the top card to edit your details, or to switch names if you have more than one. Tap + next to it to add a name."]],
  ["12/21/26",["Removed the full screen button and the Always full screen setting. Installed, the app is already full screen.","All 73 data brokers are on your list from the start, so there\u2019s no need to go looking for more. Brokers you added yourself are merged in, with their progress kept.","Removed the Install This App section. The first time you open Redact Pal in a browser, it offers to install."]],
  ["12/21/26",["Redact Pal now lives at gravyfbg.github.io/Redact-Pal and works without Claude.","Sign in with Google to keep a copy in your own Google Drive and use the app on more than one device.","Installable as an app, and works with no signal.","Backup files now save straight to your phone.","Claude sync and \u201cAsk Claude for more brokers\u201d were removed, since they only worked inside Claude."]]
@@ -1723,24 +1714,30 @@ $("gdbtn").onclick=function(){if(!signedIn()||STATE==="signedout"||STATE==="miss
 /* warning bar */
 var wb=document.createElement("div");wb.id="warnbar";wb.setAttribute("role","status");
 wb.innerHTML='<span id="warntxt"></span><button id="warnon">Continue with Google</button>';
-document.querySelector("main").insertBefore(wb,document.querySelector("main").firstChild);
+document.body.insertBefore(wb,document.body.firstChild);
 $("warnon").onclick=function(){connect()};
+function wbSize(pop){var r=document.documentElement;if(wb.hidden){r.style.removeProperty("--wbh");return}
+  requestAnimationFrame(function(){r.style.setProperty("--wbh",(wb.offsetHeight+12)+"px")});
+  if(pop){wb.classList.remove("pop");void wb.offsetWidth;wb.classList.add("pop")}}
+addEventListener("resize",function(){wbSize(false)});
 function when(t){var d=new Date(t);return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})+" at "+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}
 function ui(){var on=signedIn(),em=gget(K.email)||"your Google account",n=$("gdnote"),b=$("gdbtn"),w=$("warntxt"),wo=$("warnon");
   var note,btn,warn="";
   if(!on){note="Off. Sign in to keep a copy in your own Google Drive and use the app on other devices.";btn="Continue with Google";warn="<b>Warning:</b> you\u2019re not backing up to Google Drive."}
-  else if(STATE==="signedout"){note="Signed in as "+em+". Your Google sign-in ran out"+(pending()?", and changes are waiting to sync.":".");btn="Continue with Google";if(pending())warn="Changes are waiting to sync to Google Drive."}
+  else if(STATE==="signedout"){note="Signed in as "+em+". Your Google sign-in ran out"+(pending()?", and changes are waiting to sync.":".");btn="Continue with Google";warn=pending()?"<b>Signed out of Google.</b> Changes are waiting to sync.":"<b>Signed out of Google.</b> Sign in to keep syncing."}
   else if(STATE==="missing"){note="The Drive file couldn\u2019t be found. Tap to make a new one from this device.";btn="Continue with Google";warn="The Google Drive copy is missing."}
   else if(STATE==="offline"){note="Signed in as "+em+". Offline: changes will sync when you\u2019re back online.";btn="Sign out"}
   else if(STATE==="saving"){note="Signed in as "+em+". Syncing\u2026";btn="Sign out"}
   else{var s=+gget(K.synced);note="Signed in as "+em+"."+(s?" Synced "+when(s)+".":"");btn="Sign out"}
   if(n)n.textContent=note;if(b){b.textContent=btn;b.className=btn==="Sign out"?"":"primary"}
   if(PREVIEW){if(n)n.textContent="This is the beta inside Claude. Google Drive sync works in the real app at gravyfbg.github.io/Redact-Pal.";warn="";if(b)b.hidden=true}
-  if(w)w.innerHTML=warn;wb.hidden=!warn;if(wo)wo.textContent="Continue with Google";
+  if(w)w.innerHTML=warn;var was=!wb.hidden;wb.hidden=!warn;if(wo)wo.textContent="Continue with Google";wbSize(warn&&!was);
   var sv=$("savenote");if(sv)sv.textContent=on?"Saved on this device and in your own Google Drive.":"Saved only on this device, never sent anywhere."}
 ui();
 /* catch up when the app opens or comes back */
 function wake(){if(signedIn()&&tokenValid())sync();else if(signedIn()){STATE="signedout";ui()}}
+/* notice the sign-in running out while the app is open */
+setInterval(function(){if(!document.hidden&&signedIn()&&STATE!=="signedout"&&!tokenValid()){STATE="signedout";ui()}},30000);
 wake();document.addEventListener("visibilitychange",function(){if(!document.hidden)wake()});addEventListener("online",wake);
 /* clearing everything also moves the Drive copy to the trash, and signs out */
 var w0=wipe;wipe=function(){var id=gget(K.file);w0();ls("redactme.t",null);if(id&&tokenValid())gfetch(DRIVE+"/files/"+id,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({trashed:true})}).catch(function(){});[K.file,K.synced].forEach(gdel);STATE="";ui()};
