@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<script src="config.js?v=1.4"></script>
+<script src="config.js?v=1.5"></script>
 <script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;document.dispatchEvent(new Event("bipready"))});</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
@@ -1236,6 +1236,10 @@ body:has(#guide.on) #minibar{display:none!important}
 .hguide .gcta{flex-direction:column;align-items:stretch}
 .hguide .gcta button.big{width:100%!important}
 }
+
+/* guided mode: use the whole screen height */
+#guide{padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px))!important}
+#guide .gbox{max-height:100%!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IM+Fell+English&family=IM+Fell+English+SC&family=Fredoka:wght@600;700&family=Roboto+Slab:wght@600;800&display=swap" rel="stylesheet">
@@ -1605,8 +1609,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sh.classLis
 </script>
 <script>
 /* ---------- version and update log ---------- */
-var APP_VERSION="1.4";
-var CHANGELOG=[["12/23/26",["Removed the refresh button","Smaller name at the top","Everything fits on regular (non-folding) phones: guided mode, broker cards and long broker names"]],
+var APP_VERSION="1.5";
+var CHANGELOG=[["12/23/26",["Guided mode now uses the whole screen height, with no gap at the bottom"]],["12/23/26",["Removed the refresh button","Smaller name at the top","Everything fits on regular (non-folding) phones: guided mode, broker cards and long broker names"]],
  ["12/23/26",["Guided mode now has its own card, right under the top card, with the Unsafe, Fairly safe and Business filters.","The row of names is gone. Tap your name in the top card to edit your details, or to switch names if you have more than one. Tap + next to it to add a name."]],
  ["12/21/26",["Removed the full screen button and the Always full screen setting. Installed, the app is already full screen.","All 73 data brokers are on your list from the start, so there\u2019s no need to go looking for more. Brokers you added yourself are merged in, with their progress kept.","Removed the Install This App section. The first time you open Redact Pal in a browser, it offers to install."]],
  ["12/21/26",["Redact Pal now lives at gravyfbg.github.io/Redact-Pal and works without Claude.","Sign in with Google to keep a copy in your own Google Drive and use the app on more than one device.","Installable as an app, and works with no signal.","Backup files now save straight to your phone.","Claude sync and \u201cAsk Claude for more brokers\u201d were removed, since they only worked inside Claude."]]
